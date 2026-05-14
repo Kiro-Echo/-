@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山西金融职业学院 - 信息安全技术应用学员展示</title>
+  <style>
+    :root{
+      --bg: #05070b;
+      --text: #eef2f8;
+      --muted: rgba(238,242,248,.72);
+      --soft: rgba(238,242,248,.54);
+      --line: rgba(255,255,255,.10);
+      --glass-1: rgba(0,0,0,.35);
+      --glass-2: rgba(0,0,0,.55);
+      --shadow: 0 24px 80px rgba(0,0,0,.38);
+      --shadow-hover: 0 32px 100px rgba(0,0,0,.48);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --accent: linear-gradient(135deg, #7db7ff 0%, #9a8cff 50%, #52e0d4 100%);
+      --accent-warm: linear-gradient(135deg, #ffb36b 0%, #ff7c9c 55%, #9d7bff 100%);
+      --accent-cool: linear-gradient(135deg, #6ad7ff 0%, #63a8ff 55%, #8e7cff 100%);
+      --section-pad: clamp(88px, 10vw, 140px);
+      --maxw: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow-x:hidden;
+      color:var(--text);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing:.01em;
+    }
+
+    /* 背景层：视频 + 遮罩 + 光晕 */
+    .bg-video{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter: blur(6px) brightness(0.35) saturate(1.15);
+      transform: scale(1.05);
+      z-index:-2;
+      pointer-events:none;
+    }
+    .bg-overlay{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(110,155,255,.14), transparent 24%),
+        radial-gradient(circle at 80% 20%, rgba(120,86,255,.16), transparent 26%),
+        radial-gradient(circle at 30% 80%, rgba(54,214,200,.10), transparent 28%),
+        linear-gradient(180deg, rgba(4,6,10,.55), rgba(4,6,10,.75));
+    }
+    .noise{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.08;
+      mix-blend-mode:overlay;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+
+    /* 通用布局 */
+    .section-shell{
+      max-width: var(--maxw);
+      margin:0 auto;
+      padding: 0 24px;
+    }
+    .section{
+      position:relative;
+      padding: var(--section-pad) 0;
+    }
+    .glass{
+      background: linear-gradient(180deg, var(--glass-1), var(--glass-2));
+      border: 1px solid rgba(255,255,255,.10);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    /* 进入视口动画 */
+    .reveal{
+      opacity:0;
+      transform: translateY(24px);
+      transition: opacity .85s ease, transform .85s ease;
+    }
+    .reveal.in-view{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      padding: 96px 0 72px;
+    }
+    .hero-shell{
+      width:100%;
+      display:grid;
+      place-items:center;
+      text-align:center;
+    }
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      font-size:13px;
+      color: rgba(255,255,255,.82);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 10px 36px rgba(0,0,0,.18);
+      margin-bottom: 28px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+    }
+    .hero h1{
+      margin:0;
+      font-size: clamp(44px, 7vw, 90px);
+      line-height:1.03;
+      font-weight:600;
+      letter-spacing:-.05em;
+      text-wrap: balance;
+      text-shadow: 0 12px 34px rgba(0,0,0,.45);
+    }
+    .hero h1 .grad{
+      background: linear-gradient(135deg, #ffffff 0%, #dce7ff 35%, #9cdcff 70%, #f2f5ff 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero-sub{
+      margin:18px 0 0;
+      font-size: clamp(18px, 2vw, 24px);
+      color: rgba(255,255,255,.76);
+      letter-spacing:.18em;
+      text-indent:.18em;
+    }
+    .hero-desc{
+      max-width: 820px;
+      margin: 24px auto 0;
+      font-size: clamp(16px, 1.55vw, 19px);
+      line-height:1.9;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top: 34px;
+    }
+    .pill-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 20px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color:#fff;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .pill-btn:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.12);
+      border-color: rgba(255,255,255,.22);
+    }
+    .pill-btn.primary{
+      background: linear-gradient(135deg, rgba(125,183,255,.22), rgba(82,224,212,.18));
+      border-color: rgba(125,183,255,.28);
+    }
+
+    .scroll-indicator{
+      position:absolute;
+      left:50%;
+      bottom:28px;
+      transform: translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      color: rgba(255,255,255,.74);
+      font-size:13px;
+      letter-spacing:.14em;
+      text-indent:.14em;
+      user-select:none;
+    }
+    .scroll-arrow{
+      width:22px;
+      height:22px;
+      border-right:2px solid rgba(255,255,255,.82);
+      border-bottom:2px solid rgba(255,255,255,.82);
+      transform: rotate(45deg);
+      animation: bounce 1.65s infinite;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,.35));
+    }
+
+    @keyframes bounce{
+      0%,100%{ transform: rotate(45deg) translate(0,0); opacity:.55; }
+      50%{ transform: rotate(45deg) translate(5px,5px); opacity:1; }
+    }
+
+    /* 板块标题 */
+    .section-head{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-bottom: 34px;
+    }
+    .section-kicker{
+      font-size: 13px;
+      letter-spacing:.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.58);
+    }
+    .section-title{
+      margin:0;
+      font-size: clamp(28px, 3.8vw, 52px);
+      line-height:1.08;
+      letter-spacing:-.04em;
+      text-wrap: balance;
+    }
+    .section-lead{
+      margin:0;
+      max-width: 860px;
+      font-size: 17px;
+      line-height:1.85;
+      color: var(--muted);
+    }
+
+    /* 视觉理念区 */
+    .vision-wrap{
+      border-radius: var(--radius-xl);
+      overflow:hidden;
+      padding: clamp(28px, 4vw, 54px);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(83,155,255,.24), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(170,95,255,.18), transparent 26%),
+        radial-gradient(circle at 30% 75%, rgba(48,220,205,.12), transparent 28%),
+        linear-gradient(135deg, rgba(8,18,35,.90), rgba(21,10,38,.86) 55%, rgba(4,22,28,.88));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+    }
+    .vision-quote{
+      font-size: clamp(30px, 4.7vw, 64px);
+      line-height:1.12;
+      letter-spacing:-.05em;
+      margin:0 0 24px;
+      max-width: 1000px;
+      text-wrap: balance;
+      text-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    .vision-quote span{
+      background: linear-gradient(135deg, #ffffff 0%, #dce7ff 40%, #98f3ee 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .vision-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+    .vision-card{
+      padding: 22px 22px 24px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .vision-card p{
+      margin:0;
+      color: rgba(255,255,255,.76);
+      line-height:1.9;
+      font-size: 16px;
+    }
+    .vision-card strong{
+      color:#fff;
+      font-weight:600;
+    }
+
+    /* 卡片通用 */
+    .card-grid{
+      display:grid;
+      gap: 22px;
+    }
+    .core-grid{
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .teacher-grid{
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .student-grid{
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .profile-card,
+    .mini-card,
+    .teacher-card,
+    .student-card,
+    .story-item{
+      border-radius: var(--radius-xl);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .profile-card:hover,
+    .mini-card:hover,
+    .teacher-card:hover,
+    .student-card:hover,
+    .story-item:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .profile-card{
+      padding: 24px;
+      cursor:pointer;
+      min-height: 100%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05)),
+        radial-gradient(circle at top right, rgba(255,255,255,.06), transparent 28%);
+    }
+    .profile-top{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom: 18px;
+    }
+    .avatar{
+      width: 72px;
+      height: 72px;
+      flex:0 0 auto;
+      border-radius: 50%;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing:.06em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 18px 34px rgba(0,0,0,.24);
+      border: 1px solid rgba(255,255,255,.14);
+      user-select:none;
+    }
+    .avatar.blue{ background: linear-gradient(135deg, #4b8cff, #7db7ff 55%, #a8d6ff); }
+    .avatar.purple{ background: linear-gradient(135deg, #7d67ff, #a38bff 55%, #cbb7ff); }
+    .avatar.cyan{ background: linear-gradient(135deg, #2bc9c0, #67e3d0 55%, #9bf3dd); }
+    .avatar.warm{ background: linear-gradient(135deg, #ff8a5b, #ffb36b 52%, #ffd27a); }
+    .avatar.gray{ background: linear-gradient(135deg, #4f5b73, #7b8aa5 55%, #b1bfd7); }
+
+    .name-block h3{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-.03em;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius:999px;
+      font-size: 12px;
+      letter-spacing:.08em;
+      color: rgba(255,255,255,.88);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .profile-card p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.8;
+      font-size: 15px;
+    }
+    .profile-foot{
+      margin-top: 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+    }
+    .chev{
+      width: 10px;
+      height: 10px;
+      border-right: 1.5px solid rgba(255,255,255,.72);
+      border-top: 1.5px solid rgba(255,255,255,.72);
+      transform: rotate(45deg);
+      margin-left:auto;
+    }
+
+    /* 经历折叠区 */
+    .stories-wrap{
+      display:grid;
+      gap: 16px;
+    }
+    .story-item{
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.045));
+      padding: 0;
+    }
+    .story-toggle{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:flex-start;
+      text-align:left;
+      border:none;
+      background:transparent;
+      color:inherit;
+      padding: 22px 24px;
+      cursor:pointer;
+    }
+    .story-title{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .story-time{
+      font-size: 13px;
+      letter-spacing:.16em;
+      color: rgba(255,255,255,.56);
+      text-transform: uppercase;
+    }
+    .story-title h3{
+      margin:0;
+      font-size: 22px;
+      line-height:1.25;
+      letter-spacing:-.03em;
+    }
+    .story-plus{
+      flex:0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      transition: transform .25s ease, background .25s ease;
+      font-size: 22px;
+      line-height:1;
+    }
+    .story-item.open .story-plus{
+      transform: rotate(45deg);
+      background: rgba(125,183,255,.14);
+    }
+    .story-content{
+      max-height:0;
+      overflow:hidden;
+      transition: max-height .45s ease;
+      padding: 0 24px;
+    }
+    .story-content-inner{
+      padding: 0 0 22px;
+      color: rgba(255,255,255,.74);
+      line-height:1.9;
+      font-size: 15px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .story-content-inner p{
+      margin:16px 0 0;
+    }
+    .story-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top: 14px;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding: 8px 11px;
+      border-radius:999px;
+      font-size: 12px;
+      color: rgba(255,255,255,.86);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    /* 教师风采 */
+    .teacher-card{
+      cursor:pointer;
+      padding: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05)),
+        radial-gradient(circle at top right, rgba(255,191,106,.14), transparent 26%);
+    }
+    .teacher-card .avatar{
+      width: 66px;
+      height: 66px;
+    }
+    .teacher-card .badge{
+      background: rgba(255,190,106,.10);
+      border-color: rgba(255,190,106,.18);
+    }
+    .teacher-card p{
+      margin:14px 0 0;
+      color: var(--muted);
+      line-height:1.75;
+      font-size: 14px;
+    }
+
+    /* 普通学员网格 */
+    .student-card{
+      cursor:pointer;
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.045));
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .student-card .avatar{
+      width: 54px;
+      height: 54px;
+      font-size: 18px;
+    }
+    .student-card .info{
+      min-width:0;
+    }
+    .student-card h4{
+      margin:0;
+      font-size: 17px;
+      letter-spacing:-.02em;
+    }
+    .student-card span{
+      display:block;
+      margin-top:6px;
+      color: rgba(255,255,255,.58);
+      font-size: 13px;
+    }
+
+    /* 底部 */
+    .footer{
+      padding-top: 28px;
+      padding-bottom: 56px;
+      text-align:center;
+      color: rgba(255,255,255,.54);
+    }
+    .footer p{
+      margin: 8px 0;
+      font-size: 13px;
+      line-height:1.8;
+    }
+
+    /* 模态框 */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      z-index:50;
+      align-items:center;
+      justify-content:center;
+      padding: 24px;
+    }
+    .modal.show{
+      display:flex;
+    }
+    .modal-backdrop{
+      position:absolute;
+      inset:0;
+      background: rgba(0,0,0,.58);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .modal-panel{
+      position:relative;
+      width:min(920px, 100%);
+      max-height: 88vh;
+      overflow:auto;
+      border-radius: 30px;
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(20,22,28,.92), rgba(14,16,21,.86));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 36px 120px rgba(0,0,0,.55);
+      transform: translateY(18px) scale(.985);
+      transition: transform .25s ease;
+    }
+    .modal.show .modal-panel{
+      transform: translateY(0) scale(1);
+    }
+    .modal-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .modal-top h3{
+      margin:0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height:1.05;
+      letter-spacing:-.04em;
+    }
+    .modal-close{
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border:none;
+      color:#fff;
+      background: rgba(255,255,255,.08);
+      cursor:pointer;
+      font-size: 24px;
+      line-height:1;
+      transition: background .25s ease, transform .25s ease;
+      flex:0 0 auto;
+    }
+    .modal-close:hover{
+      background: rgba(255,255,255,.14);
+      transform: rotate(90deg);
+    }
+    .modal-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items:start;
+    }
+    .modal-info{
+      display:grid;
+      gap: 14px;
+    }
+    .modal-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .modal-block{
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .modal-block h4{
+      margin:0 0 10px;
+      font-size: 15px;
+      letter-spacing:.08em;
+      color: rgba(255,255,255,.68);
+      text-transform:uppercase;
+    }
+    .modal-block p, .modal-block li{
+      margin:0;
+      color: rgba(255,255,255,.78);
+      line-height:1.85;
+      font-size: 15px;
+    }
+    .modal-block ul{
+      margin:0;
+      padding-left: 18px;
+    }
+    .modal-portrait{
+      border-radius: 26px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at top, rgba(130,166,255,.22), transparent 34%),
+        radial-gradient(circle at 80% 20%, rgba(126,255,221,.16), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.10);
+      min-height: 360px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 18px;
+    }
+    .portrait-card{
+      flex:1;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03)),
+        radial-gradient(circle at 50% 25%, rgba(255,255,255,.12), transparent 30%);
+      display:grid;
+      place-items:center;
+      min-height: 260px;
+      position:relative;
+      overflow:hidden;
+    }
+    .portrait-card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.18), transparent 25%),
+        linear-gradient(180deg, transparent, rgba(0,0,0,.20));
+      pointer-events:none;
+    }
+    .portrait-initial{
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      display:grid;
+      place-items:center;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing:.08em;
+      color:#fff;
+      background: var(--accent);
+      box-shadow: 0 24px 60px rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.16);
+      z-index:1;
+    }
+    .portrait-caption{
+      z-index:1;
+      font-size: 13px;
+      color: rgba(255,255,255,.7);
+      letter-spacing:.12em;
+      text-align:center;
+    }
+
+    /* 小工具 */
+    .mini-note{
+      margin-top:10px;
+      color: rgba(255,255,255,.52);
+      font-size: 12px;
+      line-height:1.8;
+    }
+
+    /* 响应式 */
+    @media (max-width: 1100px){
+      .core-grid, .teacher-grid, .student-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .vision-grid,
+      .modal-grid{
+        grid-template-columns: 1fr;
+      }
+      .modal-portrait{
+        min-height: auto;
+      }
+    }
+    @media (max-width: 720px){
+      .hero{
+        padding-top: 84px;
+      }
+      .hero-badge{
+        font-size: 12px;
+        letter-spacing:.12em;
+      }
+      .vision-quote{
+        font-size: clamp(28px, 10vw, 46px);
+      }
+      .section{
+        padding: 86px 0;
+      }
+      .story-toggle{
+        padding: 20px;
+      }
+      .story-title h3{
+        font-size: 18px;
+      }
+      .student-card{
+        padding: 16px;
+      }
+      .modal{
+        padding: 14px;
+      }
+      .modal-panel{
+        padding: 18px;
+        border-radius: 24px;
+      }
+    }
+    @media (max-width: 560px){
+      .core-grid, .teacher-grid, .student-grid{
+        grid-template-columns: 1fr;
+      }
+      .hero h1{
+        font-size: clamp(38px, 12vw, 56px);
+      }
+      .hero-desc{
+        font-size: 15px;
+      }
+      .section-shell{
+        padding: 0 16px;
+      }
+      .profile-card{
+        padding: 20px;
+      }
+      .avatar{
+        width: 64px;
+        height: 64px;
+      }
+      .modal-top{
+        margin-bottom: 12px;
+      }
+      .modal-meta{
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 占位视频：替换为“深色抽象光效视频”即可 -->
+  <video
+    class="bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    poster=""
+    aria-hidden="true"
+  >
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+  </video>
+  <div class="bg-overlay"></div>
+  <div class="noise"></div>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="section-shell hero-shell reveal">
+      <div class="hero-badge">山西金融职业学院 · 信息安全技术应用</div>
+      <h1><span class="grad">信息安全技术应用 · 学员风采</span></h1>
+      <div class="hero-sub">山西金融职业学院 2025届</div>
+      <p class="hero-desc">
+        以静态视觉与滚动叙事，呈现学员在课程、竞赛、演练与协作中的成长轨迹。页面采用深邃动态背景、毛玻璃容器和大留白布局，让每一次滚动都像翻阅一页现代化的校园作品集。
+      </p>
+      <div class="hero-actions">
+        <a class="pill-btn primary" href="#vision">浏览理念</a>
+        <a class="pill-btn" href="#core">查看核心学员</a>
+      </div>
+    </div>
+
+    <a class="scroll-indicator" href="#vision" aria-label="向下滚动">
+      <span>向下浏览</span>
+      <span class="scroll-arrow" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 1. 理念描述区 -->
+    <section class="section" id="vision">
+      <div class="section-shell reveal">
+        <div class="section-head">
+          <div class="section-kicker">01 / 理念描述</div>
+          <h2 class="section-title">以技为盾，以信为锚 —— 培育新时代信息安全守护者</h2>
+          <p class="section-lead">
+            信息安全不是单点能力，而是架构、协作、表达与责任的综合体现。这里用更具呼吸感的版式，将“技术训练”与“职业素养”并置呈现，让成长既有速度，也有方向。
+          </p>
+        </div>
+
+        <div class="vision-wrap glass">
+          <p class="vision-quote"><span>以技为盾，以信为锚</span></p>
+
+          <div class="vision-grid">
+            <div class="vision-card">
+              <p>
+                在复杂系统中，能被看见的是界面，能被信任的是底层。学员们在课程中学习的不只是防护与检测，更是如何把抽象的安全知识转化为可理解、可验证、可落地的方案。
+              </p>
+            </div>
+            <div class="vision-card">
+              <p>
+                这是一种面向未来的能力建设：<strong>理解威胁、表达风险、协同响应</strong>。当技术与责任并行，信息安全就不再只是防守，而是一种持续守护的方式。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 核心学员展示区 -->
+    <section class="section" id="core">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-kicker">02 / 核心学员展示</div>
+          <h2 class="section-title">三位核心学员，构成展示页的主要叙事轴</h2>
+          <p class="section-lead">
+            以下三位学员在页面中被突出呈现：程颖、陈长杰、康健。点击卡片可查看动态填充的模态框详情。
+          </p>
+        </div>
+
+        <div class="card-grid core-grid" id="coreGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 个人经历分享区 -->
+    <section class="section" id="stories">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-kicker">03 / 个人经历分享</div>
+          <h2 class="section-title">在训练、演练与协作中，逐步完成从“学习者”到“建设者”的转变</h2>
+          <p class="section-lead">
+            这一板块采用可展开的故事板式结构，适合放入更多篇幅内容。以下为可替换的经历占位示例，便于后期替换为真实事迹与活动纪要。
+          </p>
+        </div>
+
+        <div class="stories-wrap" id="storyList"></div>
+      </div>
+    </section>
+
+    <!-- 4. 教师风采区 -->
+    <section class="section" id="teachers">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-kicker">04 / 教师风采</div>
+          <h2 class="section-title">导师与引路人，为成长提供稳固支撑</h2>
+          <p class="section-lead">
+            教师卡片采用与学员一致的玻璃态风格，但用暖色点缀，让整体页面在深色背景中形成更柔和的层次。
+          </p>
+        </div>
+
+        <div class="card-grid teacher-grid" id="teacherGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. 普通学员网格展示区 -->
+    <section class="section" id="students">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <div class="section-kicker">05 / 普通学员网格</div>
+          <h2 class="section-title">更多同学，以网格形式共同呈现班级氛围</h2>
+          <p class="section-lead">
+            该区域适合展示 8–10 位普通学员。点击头像或姓名即可打开模态框查看个人占位详情。
+          </p>
+        </div>
+
+        <div class="card-grid student-grid" id="studentGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. 底部信息区 -->
+    <section class="section footer" id="footer">
+      <div class="section-shell reveal">
+        <p>开发人员：25届信息安全技术应用2班 kiro-C（陈长杰） | 25届信息安全技术应用1班 康健</p>
+        <p>© 2026 山西金融职业学院 学员展示</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 模态框 -->
+  <div class="modal" id="profileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel glass" role="document">
+      <div class="modal-top">
+        <div>
+          <h3 id="modalName">姓名</h3>
+          <div class="modal-meta" id="modalBadges"></div>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-info">
+          <div class="modal-block">
+            <h4>学习方向</h4>
+            <p id="modalDirection"></p>
+          </div>
+
+          <div class="modal-block">
+            <h4>项目经历</h4>
+            <p id="modalProjects"></p>
+          </div>
+
+          <div class="modal-block">
+            <h4>技能标签</h4>
+            <div class="modal-meta" id="modalSkills"></div>
+          </div>
+
+          <div class="modal-block">
+            <h4>补充说明</h4>
+            <p id="modalBio"></p>
+          </div>
+        </div>
+
+        <div class="modal-portrait">
+          <div class="portrait-card" id="modalPortrait">
+            <!-- JS 动态填充占位图 -->
+          </div>
+          <div class="mini-note">
+            这里使用的是占位图区域，可替换成真实照片、活动截图或个人作品封面。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // 数据区：易于替换、易于扩展
+    // =========================
+    const coreMembers = [
+      {
+        name: "程颖",
+        role: "前端技术负责人",
+        direction: "信息安全前端可视化 / 交互叙事",
+        intro: "擅长把复杂安全信息转化为清晰页面，负责核心展示页结构、动效与视觉节奏。",
+        bio: "注重界面架构与用户体验，能够在内容密度较高的场景中保持清晰层次。是本页视觉设计与滚动叙事的主要负责人之一。",
+        projects: [
+          "校园安全态势大屏首版架构设计",
+          "学员展示页毛玻璃视觉系统搭建",
+          "响应式布局与滚动动画优化"
+        ],
+        skills: ["HTML5", "CSS3", "JavaScript", "交互设计", "组件化"],
+        avatar: "程",
+        tone: "blue"
+      },
+      {
+        name: "陈长杰",
+        role: "信息攻防与平台协同",
+        direction: "网络安全运维 / 安全演练组织 / 页面协作",
+        intro: "兼顾技术实现与流程组织，擅长将安全演练、记录整理与展示内容串联起来。",
+        bio: "在项目推进中承担沟通协调、内容统筹和调试优化工作，善于把不同模块的任务整合成稳定、可落地的成果。",
+        projects: [
+          "校园网络安全演练方案统筹",
+          "页面内容资料整理与校对",
+          "演练过程记录与反馈复盘"
+        ],
+        skills: ["运维协作", "应急响应", "资料整理", "流程管理", "沟通协调"],
+        avatar: "陈",
+        tone: "purple"
+      },
+      {
+        name: "康健",
+        role: "安全测试与演练总协调",
+        direction: "漏洞排查 / 安全测试 / 过程复盘",
+        intro: "在测试与复盘环节表现突出，善于发现细节问题并推动问题闭环。",
+        bio: "负责演练中的测试观察、问题定位与总结归纳，能够用条理清晰的方式输出过程文档，让成果更完整。",
+        projects: [
+          "漏洞排查与应急预案联调",
+          "测试记录与风险点归档",
+          "演练复盘文档整理"
+        ],
+        skills: ["安全测试", "漏洞排查", "文档整理", "复盘分析", "团队协作"],
+        avatar: "康",
+        tone: "cyan"
+      }
+    ];
+
+    const stories = [
+      {
+        name: "程颖",
+        time: "2024年10月",
+        title: "全国信息安全竞赛华北赛区二等奖（示例）",
+        content: [
+          "在阶段性竞赛训练中，程颖负责展示界面与答辩材料的可视化整理。她将原本偏“技术说明书式”的内容，改造成更适合汇报展示的叙事结构。",
+          "在多轮修改后，页面逻辑更清晰，重点更突出，也让团队在答辩现场能更快传达技术亮点与安全价值。"
+        ],
+        tags: ["竞赛训练", "视觉表达", "答辩展示"]
+      },
+      {
+        name: "陈长杰",
+        time: "2025年3月",
+        title: "校园网络安全演练总指挥",
+        content: [
+          "陈长杰在演练前期负责流程安排、任务分发与现场联络，确保不同角色能按节奏推进。",
+          "演练过程中，他同步协调记录、响应和反馈环节，使整个闭环更加完整，体现出较强的组织与执行能力。"
+        ],
+        tags: ["演练指挥", "流程协调", "应急联动"]
+      },
+      {
+        name: "康健",
+        time: "2025年4月",
+        title: "安全测试与漏洞排查统筹",
+        content: [
+          "康健重点负责测试点位的跟踪、异常现象的汇总与风险标签归类，保证排查过程有迹可循。",
+          "在复盘阶段，他将零散问题整理成结构化文档，为后续优化提供了明确依据。"
+        ],
+        tags: ["漏洞排查", "测试记录", "复盘整理"]
+      },
+      {
+        name: "项目组",
+        time: "2025年5月",
+        title: "多终端响应式展示升级",
+        content: [
+          "团队对展示页进行二次重构，使其在桌面端、平板端和手机端都保持良好的阅读体验。",
+          "这次升级让页面从“能展示”进一步走向“好浏览、好理解、好维护”。"
+        ],
+        tags: ["响应式", "体验优化", "协作开发"]
+      },
+      {
+        name: "程颖 & 陈长杰 & 康健",
+        time: "2025年6月",
+        title: "从内容整理到页面落地的协同完成",
+        content: [
+          "三位核心学员分别从视觉、流程和测试三个方向切入，使展示页形成稳定的协作结构。",
+          "这种协同方式让最终页面既有统一审美，也有清晰的内容层级和技术执行逻辑。"
+        ],
+        tags: ["协同开发", "页面落地", "成果展示"]
+      }
+    ];
+
+    const teachers = [
+      {
+        name: "张教授",
+        role: "网络安全方向",
+        direction: "课程建设 / 安全理论 / 方向指导",
+        intro: "强调基础能力与实践能力并重，鼓励学生从原理出发理解安全系统。",
+        bio: "长期关注网络安全教学与行业趋势，善于用清晰的逻辑帮助学生建立知识框架。",
+        projects: ["网络安全基础课程建设", "攻防演练项目指导", "教学成果汇报审核"],
+        skills: ["理论指导", "项目评审", "教学设计", "攻防认知"],
+        avatar: "张",
+        tone: "warm"
+      },
+      {
+        name: "李老师",
+        role: "前端安全方向",
+        direction: "页面交互 / 前端工程 / 安全展示",
+        intro: "鼓励学生把安全信息“讲明白、做漂亮、做稳定”。",
+        bio: "擅长将前端工程、可视化与信息安全内容结合，帮助学生提升页面表达能力。",
+        projects: ["前端教学案例库", "可视化展示规范", "代码质量优化"],
+        skills: ["前端架构", "UI表达", "动效设计", "代码规范"],
+        avatar: "李",
+        tone: "warm"
+      },
+      {
+        name: "王老师",
+        role: "密码学与攻防演练",
+        direction: "密码基础 / 风险识别 / 实战演练",
+        intro: "以演练驱动理解，以案例推动思考。",
+        bio: "注重实践中的分析能力培养，善于从真实场景提炼出更容易被学生掌握的方法。",
+        projects: ["密码学实验辅导", "攻防模拟课程", "案例式学习设计"],
+        skills: ["密码学", "案例分析", "实战演练", "风险识别"],
+        avatar: "王",
+        tone: "warm"
+      },
+      {
+        name: "刘老师",
+        role: "数据安全与合规",
+        direction: "数据治理 / 合规意识 / 安全管理",
+        intro: "帮助学生把技术学习放入更完整的安全治理框架中理解。",
+        bio: "关注数据安全、合规与制度执行，强调技术能力与职业规范同步成长。",
+        projects: ["数据安全讲座", "合规流程梳理", "案例警示教育"],
+        skills: ["数据安全", "合规意识", "治理框架", "制度执行"],
+        avatar: "刘",
+        tone: "warm"
+      }
+    ];
+
+    const students = [
+      {
+        name: "刘欣",
+        role: "普通学员",
+        direction: "Web 页面开发 / 学习记录",
+        intro: "注重页面整洁与信息组织。",
+        bio: "在课堂实践中持续提升前端基础和文档整理能力。",
+        projects: ["课程作业页面制作", "学习笔记归档"],
+        skills: ["HTML", "CSS", "笔记整理"],
+        avatar: "刘",
+        tone: "gray"
+      },
+      {
+        name: "王浩然",
+        role: "普通学员",
+        direction: "网络基础 / 安全认知",
+        intro: "对网络协议和基础排错兴趣较高。",
+        bio: "能够在老师指导下完成基础配置与问题排查。",
+        projects: ["网络配置练习", "基础故障排查"],
+        skills: ["网络基础", "排错", "配置"],
+        avatar: "王",
+        tone: "gray"
+      },
+      {
+        name: "马可",
+        role: "普通学员",
+        direction: "页面交互 / 可视化",
+        intro: "喜欢通过视觉层级表达技术内容。",
+        bio: "在展示项目中参与过多次版式优化与内容排布。",
+        projects: ["信息展示页面", "图文排版优化"],
+        skills: ["排版", "可视化", "审美"],
+        avatar: "马",
+        tone: "gray"
+      },
+      {
+        name: "赵雨晴",
+        role: "普通学员",
+        direction: "安全测试 / 记录整理",
+        intro: "细致认真，擅长整理测试过程。",
+        bio: "在分组任务中负责记录、汇总与复盘输出。",
+        projects: ["测试记录表", "复盘整理"],
+        skills: ["记录", "归纳", "复盘"],
+        avatar: "赵",
+        tone: "gray"
+      },
+      {
+        name: "孙一凡",
+        role: "普通学员",
+        direction: "前端基础 / 页面组件",
+        intro: "对页面组件与交互细节比较敏感。",
+        bio: "在课堂中逐渐建立起组件化思维与页面调试能力。",
+        projects: ["组件练习", "页面调试"],
+        skills: ["组件", "调试", "前端"],
+        avatar: "孙",
+        tone: "gray"
+      },
+      {
+        name: "周静",
+        role: "普通学员",
+        direction: "文案整理 / 页面支持",
+        intro: "善于把资料整理成易读内容。",
+        bio: "在展示项目中承担部分文案、标签与说明补充工作。",
+        projects: ["文案校对", "内容归档"],
+        skills: ["文案", "整理", "协作"],
+        avatar: "周",
+        tone: "gray"
+      },
+      {
+        name: "吴昊",
+        role: "普通学员",
+        direction: "安全基础 / 课堂实践",
+        intro: "动手能力较强，乐于尝试。",
+        bio: "在基础实验与实践作业中表现稳定，能够主动查找资料。",
+        projects: ["课堂实验", "资料检索"],
+        skills: ["实验", "检索", "实践"],
+        avatar: "吴",
+        tone: "gray"
+      },
+      {
+        name: "郑可欣",
+        role: "普通学员",
+        direction: "UI 设计 / 视觉辅助",
+        intro: "对色彩和层次搭配较敏感。",
+        bio: "参与页面审美优化，帮助提升展示的整体统一性。",
+        projects: ["配色建议", "视觉辅助"],
+        skills: ["配色", "层次", "审美"],
+        avatar: "郑",
+        tone: "gray"
+      },
+      {
+        name: "冯宇航",
+        role: "普通学员",
+        direction: "资料整理 / 过程跟踪",
+        intro: "做事稳妥，善于跟进任务。",
+        bio: "在团队任务里常负责检查遗漏与补充说明。",
+        projects: ["任务跟踪", "资料补全"],
+        skills: ["跟进", "归档", "检查"],
+        avatar: "冯",
+        tone: "gray"
+      }
+    ];
+
+    const allPeople = [...coreMembers, ...teachers, ...students];
+    const peopleByName = Object.fromEntries(allPeople.map(p => [p.name, p]));
+
+    // =========================
+    // 渲染函数
+    // =========================
+    const coreGrid = document.getElementById('coreGrid');
+    const storyList = document.getElementById('storyList');
+    const teacherGrid = document.getElementById('teacherGrid');
+    const studentGrid = document.getElementById('studentGrid');
+
+    function renderTags(tags) {
+      return tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+    }
+
+    function renderProfileCard(person, isTeacher = false) {
+      return `
+        <article
+          class="profile-card ${isTeacher ? 'teacher-card' : ''} reveal"
+          data-person-name="${person.name}"
+          role="button"
+          tabindex="0"
+          aria-label="查看 ${person.name} 详情"
+        >
+          <div class="profile-top">
+            <div class="avatar ${person.tone}">${person.avatar}</div>
+            <div class="name-block">
+              <h3>${person.name}</h3>
+              <div class="badge">${person.role}</div>
+            </div>
+          </div>
+          <p>${person.intro}</p>
+          <div class="profile-foot">
+            <span>${person.direction}</span>
+            <span class="chev" aria-hidden="true"></span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderStudentCard(person) {
+      return `
+        <article
+          class="student-card reveal"
+          data-person-name="${person.name}"
+          role="button"
+          tabindex="0"
+          aria-label="查看 ${person.name} 详情"
+        >
+          <div class="avatar ${person.tone}">${person.avatar}</div>
+          <div class="info">
+            <h4>${person.name}</h4>
+            <span>${person.role}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderStoryItem(item, index) {
+      return `
+        <article class="story-item reveal ${index === 0 ? 'open' : ''}">
+          <button class="story-toggle" type="button" aria-expanded="${index === 0 ? 'true' : 'false'}">
+            <div class="story-title">
+              <div class="story-time">${item.time}</div>
+              <h3>${item.name} · ${item.title}</h3>
+            </div>
+            <div class="story-plus" aria-hidden="true">+</div>
+          </button>
+          <div class="story-content" style="max-height:${index === 0 ? '420px' : '0px'}">
+            <div class="story-content-inner">
+              ${item.content.map(p => `<p>${p}</p>`).join('')}
+              <div class="story-tags">${renderTags(item.tags)}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    coreGrid.innerHTML = coreMembers.map(p => renderProfileCard(p)).join('');
+    teacherGrid.innerHTML = teachers.map(p => renderProfileCard(p, true)).join('');
+    studentGrid.innerHTML = students.map(renderStudentCard).join('');
+    storyList.innerHTML = stories.map(renderStoryItem).join('');
+
+    // =========================
+    // 视口进入动画
+    // =========================
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.16 });
+
+    revealEls.forEach(el => io.observe(el));
+
+    // =========================
+    // 经历折叠交互
+    // =========================
+    document.querySelectorAll('.story-item').forEach(item => {
+      const btn = item.querySelector('.story-toggle');
+      const content = item.querySelector('.story-content');
+
+      const syncHeight = () => {
+        if (item.classList.contains('open')) {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          content.style.maxHeight = '0px';
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      };
+
+      // 初始化
+      syncHeight();
+
+      btn.addEventListener('click', () => {
+        item.classList.toggle('open');
+        syncHeight();
+      });
+    });
+
+    // =========================
+    // 模态框：动态填充
+    // =========================
+    const modal = document.getElementById('profileModal');
+    const modalName = document.getElementById('modalName');
+    const modalBadges = document.getElementById('modalBadges');
+    const modalDirection = document.getElementById('modalDirection');
+    const modalProjects = document.getElementById('modalProjects');
+    const modalSkills = document.getElementById('modalSkills');
+    const modalBio = document.getElementById('modalBio');
+    const modalPortrait = document.getElementById('modalPortrait');
+
+    function openModal(person){
+      if (!person) return;
+
+      modalName.textContent = person.name;
+      modalBadges.innerHTML = `
+        <span class="tag">${person.role}</span>
+        <span class="tag">${person.direction}</span>
+      `;
+      modalDirection.textContent = person.direction;
+      modalProjects.innerHTML = person.projects.map(p => `• ${p}`).join('<br>');
+      modalSkills.innerHTML = person.skills.map(s => `<span class="tag">${s}</span>`).join('');
+      modalBio.textContent = person.bio;
+
+      modalPortrait.innerHTML = `
+        <div class="portrait-initial">${person.avatar}</div>
+        <div class="portrait-caption">占位图 · ${person.name}</div>
+      `;
+
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // 点击卡片 / 头像 / 姓名打开
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) {
+        closeModal();
+        return;
+      }
+
+      const trigger = e.target.closest('[data-person-name]');
+      if (trigger) {
+        const person = peopleByName[trigger.dataset.personName];
+        openModal(person);
+      }
+    });
+
+    // 键盘可访问性
+    document.addEventListener('keydown', (e) => {
+      const active = document.activeElement;
+      if ((e.key === 'Enter' || e.key === ' ') && active && active.matches('[data-person-name]')) {
+        e.preventDefault();
+        const person = peopleByName[active.dataset.personName];
+        openModal(person);
+      }
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closeModal();
+      }
+    });
+
+    // 点击遮罩关闭
+    modal.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-backdrop')) closeModal();
+    });
+
+    // 窗口变化时同步展开内容高度
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.story-item.open .story-content').forEach(content => {
+        content.style.maxHeight = content.scrollHeight + 'px';
+      });
+    });
+  </script>
+</body>
+</html>
